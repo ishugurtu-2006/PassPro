@@ -1,0 +1,16 @@
+{
+  "name": "PassPro",
+  "short_name": "PassPro",
+  "description": "Premium password generator and security analyzer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060816",
+  "theme_color": "#060816",
+  "icons": [
+    {
+      "src": "./assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PassPro is a premium password generator with military-grade security analysis, history tracking, and elegant design." />
+    <meta name="theme-color" content="#060816" />
+    <meta property="og:title" content="PassPro | Premium Password Generator" />
+    <meta property="og:description" content="Generate secure passwords, analyze strength, and manage password history with an immersive dashboard." />
+    <meta property="og:type" content="website" />
+    <title>PassPro</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="loading-screen" aria-hidden="true">
+      <div class="loading-orb"></div>
+      <div class="loading-text">PassPro</div>
+      <div class="loading-bar"><span></span></div>
+    </div>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <div class="background-layer" aria-hidden="true">
+      <div class="bg-shape shape-one"></div>
+      <div class="bg-shape shape-two"></div>
+      <div class="bg-shape shape-three"></div>
+    </div>
+
+    <header class="site-nav">
+      <a class="brand" href="#home">
+        <span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span>PassPro</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#generator">Generator</a>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="ghost-button small" id="installButton">Install</button>
+        <button class="ghost-button small" id="themeToggle">Theme</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero section">
+        <div class="hero-copy" data-animate="fade-up">
+          <p class="eyebrow">Next-gen cyber protection</p>
+          <h1>Generate Military Grade Passwords</h1>
+          <p class="hero-subtitle">Craft strong, memorable credentials with live strength analysis, secure entropy scoring, and a premium dashboard experience.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#generator">Generate Password</a>
+            <a class="button secondary" href="#security">Learn More</a>
+          </div>
+          <div class="hero-badges">
+            <span><i class="fa-solid fa-bolt"></i> Instant</span>
+            <span><i class="fa-solid fa-shield"></i> Zero Trust</span>
+            <span><i class="fa-solid fa-lock"></i> Offline Ready</span>
+          </div>
+        </div>
+        <div class="hero-visual" data-animate="scale-in">
+          <div class="visual-card">
+            <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+            <div class="password-preview">
+              <h3>Current Password</h3>
+              <p id="heroPreview">$k!9Qz@3mLx#28</p>
+            </div>
+            <div class="visual-pills">
+              <span>256-bit</span>
+              <span>Entropy</span>
+            </div>
+          </div>
+          <div class="floating-icon icon-one"><i class="fa-solid fa-key"></i></div>
+          <div class="floating-icon icon-two"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="floating-icon icon-three"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        </div>
+      </section>
+
+      <section class="section generator-section" id="generator">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Password generator</p>
+          <h2>Secure by design. Tailored to your workflow.</h2>
+        </div>
+        <div class="generator-grid">
+          <article class="glass-card generator-card" data-animate="slide-left">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Live output</p>
+                <h3>Ready to deploy</h3>
+              </div>
+              <button class="icon-button" id="favoriteButton" aria-label="Bookmark password"><i class="fa-regular fa-star"></i></button>
+            </div>
+
+            <div class="output-wrapper">
+              <div class="output-box">
+                <input type="text" id="passwordOutput" readonly value="" />
+                <div class="output-actions">
+                  <button class="icon-button" id="toggleVisibility" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+                  <button class="icon-button" id="copyButton" aria-label="Copy password"><i class="fa-regular fa-copy"></i></button>
+                  <button class="icon-button" id="regenerateButton" aria-label="Regenerate password"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+              </div>
+              <div class="strength-meter" aria-label="Password strength meter">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-meta">
+                <span id="strengthText">Very Strong</span>
+                <span id="strengthScore">98/100</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <label for="passwordLength">Password Length <span id="lengthValue">20</span></label>
+              <input type="range" id="passwordLength" min="8" max="128" value="20" />
+            </div>
+
+            <div class="options-grid">
+              <label class="option-pill"><input type="checkbox" id="useUppercase" checked /> Uppercase</label>
+              <label class="option-pill"><input type="checkbox" id="useLowercase" checked /> Lowercase</label>
+              <label class="option-pill"><input type="checkbox" id="useNumbers" checked /> Numbers</label>
+              <label class="option-pill"><input type="checkbox" id="useSymbols" checked /> Symbols</label>
+              <label class="option-pill"><input type="checkbox" id="useSpaces" /> Spaces</label>
+              <label class="option-pill"><input type="checkbox" id="excludeSimilar" /> Exclude Similar</label>
+              <label class="option-pill"><input type="checkbox" id="avoidAmbiguous" /> Avoid Ambiguous</label>
+              <label class="option-pill"><input type="checkbox" id="includeCustomWords" /> Include Custom Words</label>
+            </div>
+
+            <div class="advanced-grid">
+              <label>
+                <span>Custom Prefix</span>
+                <input type="text" id="customPrefix" placeholder="P@ss" />
+              </label>
+              <label>
+                <span>Custom Suffix</span>
+                <input type="text" id="customSuffix" placeholder="!2026" />
+              </label>
+              <label>
+                <span>Custom Words</span>
+                <input type="text" id="customWords" placeholder="storm rocket" />
+              </label>
+              <label class="switch-row">
+                <span>Pronounceable Password</span>
+                <input type="checkbox" id="pronounceable" />
+              </label>
+              <label class="switch-row">
+                <span>Passphrase Mode</span>
+                <input type="checkbox" id="passphraseMode" />
+              </label>
+              <label class="switch-row">
+                <span>Random Word Generator</span>
+                <input type="checkbox" id="wordGenerator" />
+              </label>
+            </div>
+
+            <div class="card-actions">
+              <button class="button primary" id="generateBtn">Generate Password</button>
+              <button class="button secondary" id="shareButton">Share Password</button>
+            </div>
+          </article>
+
+          <aside class="insight-stack" data-animate="slide-right">
+            <div class="glass-card metric-card">
+              <p class="eyebrow">Entropy</p>
+              <h3 id="entropyBits">0 bits</h3>
+              <p id="estimatedTime">Instant</p>
+              <p class="secondary-copy" id="entropyHint">A stronger password slows attackers dramatically.</p>
+            </div>
+            <div class="glass-card metric-card">
+              <p class="eyebrow">Strength</p>
+              <ul class="metric-list">
+                <li><span>Very Weak</span></li>
+                <li><span>Weak</span></li>
+                <li><span>Medium</span></li>
+                <li><span>Strong</span></li>
+                <li><span>Very Strong</span></li>
+                <li><span>Military Grade</span></li>
+              </ul>
+            </div>
+            <div class="glass-card metric-card">
+              <p class="eyebrow">Live notes</p>
+              <p id="passwordNotes" class="secondary-copy">Secure generation in progress.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Core capabilities</p>
+          <h2>Designed for modern teams and privacy-conscious creators.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="glass-card feature-card" data-animate="fade-up">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>Crypto-grade generation</h3>
+            <p>All random values come from the browser cryptography API for strong unpredictability.</p>
+          </article>
+          <article class="glass-card feature-card" data-animate="fade-up">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Entropy insights</h3>
+            <p>Track how hard a password is to crack with live estimates and granular scoring.</p>
+          </article>
+          <article class="glass-card feature-card" data-animate="fade-up">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>Local history</h3>
+            <p>Keep the last 20 passwords saved locally with copy, delete, export, and search support.</p>
+          </article>
+          <article class="glass-card feature-card" data-animate="fade-up">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>PWA ready</h3>
+            <p>Install the app as a desktop or mobile web app and use it offline when needed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section analyzer-section" id="analyzer">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Password analyzer</p>
+          <h2>Evaluate any password before you trust it.</h2>
+        </div>
+        <div class="glass-card analyzer-card" data-animate="fade-up">
+          <textarea id="analyzerInput" placeholder="Paste your password here to analyze length, complexity, patterns, and cracking estimates."></textarea>
+          <div class="card-actions">
+            <button class="button primary" id="analyzeBtn">Analyze</button>
+          </div>
+          <div class="analysis-grid" id="analysisGrid">
+            <div class="analysis-item"><span>Length</span><strong id="analysisLength">0</strong></div>
+            <div class="analysis-item"><span>Uppercase</span><strong id="analysisUpper">0</strong></div>
+            <div class="analysis-item"><span>Lowercase</span><strong id="analysisLower">0</strong></div>
+            <div class="analysis-item"><span>Numbers</span><strong id="analysisNumbers">0</strong></div>
+            <div class="analysis-item"><span>Symbols</span><strong id="analysisSymbols">0</strong></div>
+            <div class="analysis-item"><span>Entropy</span><strong id="analysisEntropy">0</strong></div>
+          </div>
+          <div class="analysis-suggestions" id="analysisSuggestions"></div>
+        </div>
+      </section>
+
+      <section class="section history-section" id="history">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Password history</p>
+          <h2>Track last generated passwords with confidence.</h2>
+        </div>
+        <div class="glass-card history-card" data-animate="fade-up">
+          <div class="history-toolbar">
+            <input type="search" id="historySearch" placeholder="Search history" />
+            <div class="history-actions">
+              <button class="ghost-button small" id="exportTxt">Export TXT</button>
+              <button class="ghost-button small" id="exportJson">Export JSON</button>
+              <button class="ghost-button small" id="clearHistory">Clear History</button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="section settings-section" id="settings">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Preferences</p>
+          <h2>Customize your experience without losing focus.</h2>
+        </div>
+        <div class="glass-card settings-card" data-animate="fade-up">
+          <div class="theme-switcher" id="themeSwitcher">
+            <button data-theme-option="dark" class="theme-chip active">Dark</button>
+            <button data-theme-option="light" class="theme-chip">Light</button>
+            <button data-theme-option="system" class="theme-chip">System</button>
+          </div>
+          <div class="accent-switcher" id="accentSwitcher">
+            <button data-accent-option="blue" class="accent-chip active"><span class="chip-dot blue"></span>Blue</button>
+            <button data-accent-option="purple" class="accent-chip"><span class="chip-dot purple"></span>Purple</button>
+            <button data-accent-option="green" class="accent-chip"><span class="chip-dot green"></span>Green</button>
+            <button data-accent-option="red" class="accent-chip"><span class="chip-dot red"></span>Red</button>
+            <button data-accent-option="pink" class="accent-chip"><span class="chip-dot pink"></span>Pink</button>
+          </div>
+          <label class="settings-row">
+            <span>Font Size</span>
+            <input type="range" id="fontSizeRange" min="14" max="22" value="16" />
+          </label>
+          <label class="settings-row">
+            <span>Animations</span>
+            <input type="checkbox" id="animationsToggle" checked />
+          </label>
+          <label class="settings-row">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="soundToggle" checked />
+          </label>
+        </div>
+      </section>
+
+      <section class="section security-section" id="security">
+        <div class="section-heading" data-animate="fade-up">
+          <p class="eyebrow">Advanced security</p>
+          <h2>Best practices that make your digital life exponentially safer.</h2>
+        </div>
+        <div class="security-grid">
+          <article class="glass-card security-card" data-animate="fade-up">
+            <h3>Protecting your accounts</h3>
+            <ul>
+              <li>Use a password manager for unique credentials.</li>
+              <li>Enable two-factor authentication everywhere possible.</li>
+              <li>Adopt passkeys and biometric sign-in where supported.</li>
+            </ul>
+          </article>
+          <article class="glass-card security-card" data-animate="fade-up">
+            <h3>Common mistakes</h3>
+            <ul>
+              <li>Reuse of personal data and birthdays.</li>
+              <li>Short passwords with predictable patterns.</li>
+              <li>Sharing secrets over insecure channels.</li>
+            </ul>
+          </article>
+          <article class="glass-card security-card" data-animate="fade-up">
+            <h3>Cybersecurity tips</h3>
+            <ul>
+              <li>Rotate high-risk credentials regularly.</li>
+              <li>Monitor breach announcements and alerts.</li>
+              <li>Store backups in a secure encrypted vault.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="glass-card about-card" data-animate="fade-up">
+          <div>
+            <p class="eyebrow">About PassPro</p>
+            <h2>Built to feel like a premium SaaS product.</h2>
+            <p class="secondary-copy">PassPro combines modern design, cryptographic generation, structured analysis, and a calming interactive experience for everyday security.<br /><br />Powered by HTML5, CSS3, and vanilla JavaScript with reusable modules, accessible controls, and a polished responsive interface.</p>
+          </div>
+          <div class="about-meta">
+            <div><span>Project</span><strong>PassPro</strong></div>
+            <div><span>Version</span><strong>1.0.0</strong></div>
+            <div><span>Developer</span><strong>SecureVault Labs</strong></div>
+            <div><span>License</span><strong>MIT</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wave" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="#home">
+            <span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <span>PassPro</span>
+          </a>
+          <p class="secondary-copy">Security-first experiences for people who care about digital trust.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://portfolio.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a>
+          <a href="mailto:hello@securevault.dev"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
